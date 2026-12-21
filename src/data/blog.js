@@ -89,7 +89,7 @@ Freshness and domain diversity vary too. Some engines refresh their sources quic
 
 Language is not a minor setting. It reshapes which sites an engine trusts. Measured as domain overlap across languages, Google stays low, roughly 0 to 0.11. ChatGPT sits close to zero, which means it effectively uses a different site ecosystem for each language. Gemini peaks around 0.32 for English and German. Claude reuses the most.
 
-Localization patterns are uneven too. Japanese queries return more than 75% local-language sites. Chinese queries are an odd exception where English sources still dominate many results. If you operate in more than one market, translating your existing pages is not enough. You need local-language earned coverage in each market. Our [AI Search](/services/ai-seo) work is built around that reality.
+Localization patterns are uneven too. Japanese queries return more than 75% local-language sites. Chinese queries are an odd exception where English sources still dominate many results. If you operate in more than one market, translating your existing pages is not enough. You need local-language earned coverage in each market. Our [AI Search](/products/ai-visibility) work is built around that reality.
 
 ## Phrasing Matters Less Than You Think
 
@@ -118,7 +118,7 @@ Think of it as a shift in role for your own site. In classic SEO your website ca
 
 > **Pro Tip**: Before you write another page on your own site, list the top ten third-party articles an AI already cites in your category. Winning a mention on those beats publishing ten new brand pages.
 
-To see where you stand across engines today, our [Research Agent](/agents/research-agent) maps exactly which prompts cite you and which cite your competitors.
+To see where you stand across engines today, our [Research Agent](/products/ai-visibility) maps exactly which prompts cite you and which cite your competitors.
 
 ## Common GEO Mistakes
 

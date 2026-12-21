@@ -2,15 +2,16 @@ import SectionHead from "@/components/sections/SectionHead";
 import CaseStudyGrid from "@/components/sections/CaseStudyGrid";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { CASE_STUDIES, CASE_STUDIES_PAGE, CASE_STUDIES_PATH } from "@/data/caseStudies";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Case Studies — Shopify Conversion Scenarios | Geobuild",
   description:
     "Modelled Shopify scenarios across five store categories, showing how session sort and matched landing pages can lift conversion rate by between 5% and 15%.",
-  alternates: { canonical: CASE_STUDIES_PATH },
-};
+  path: CASE_STUDIES_PATH,
+});
 
 export default function CaseStudiesPage() {
   return (

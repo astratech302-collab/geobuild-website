@@ -6,6 +6,7 @@ import ArticleToc from "@/components/blog/ArticleToc";
 import ShareRow from "@/components/blog/ShareRow";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
 import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/data/blog";
 import { SITE_URL } from "@/config/site";
@@ -22,11 +23,18 @@ export async function generateMetadata({ params }) {
   const posts = await getAllPosts();
   const post = getPostBySlug(posts, slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: `${post.title} | Geobuild Blog`,
     description: post.excerpt,
-    alternates: { canonical: `/blog/${slug}` },
-  };
+    path: `/blog/${slug}`,
+    type: "article",
+    openGraph: {
+      ...(post.date ? { publishedTime: post.date } : {}),
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
+      ...(post.author?.name ? { authors: [post.author.name] } : {}),
+      ...(post.tags?.length ? { tags: post.tags } : {}),
+    },
+  });
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

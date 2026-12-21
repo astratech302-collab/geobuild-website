@@ -1,5 +1,4 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import ThemeVars from "@/components/theme/ThemeVars";
 import MixpanelProvider from "@/components/analytics/MixpanelProvider";
@@ -39,6 +38,7 @@ export const metadata = {
     type: "website",
     siteName: ORG_NAME,
     locale: "en_US",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",

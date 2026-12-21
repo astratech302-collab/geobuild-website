@@ -8,6 +8,7 @@ import AgentFeatureShowcase, {
 } from "@/components/agents/AgentFeatureShowcase";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import ProductIcon from "@/components/brand/ProductIcon";
 
@@ -19,13 +20,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title:
       service.metaTitle ||
       `${service.name} — AEO, GEO & SEO Service | Geobuild`,
     description: service.metaDescription || service.desc || service.short,
-    alternates: { canonical: `/services/${slug}` },
-  };
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServicePage({ params }) {

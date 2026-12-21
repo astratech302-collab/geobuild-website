@@ -2,14 +2,15 @@ import DetailPage from "@/components/sections/DetailPage";
 import AgentFeatureShowcase, { AgentHeroMedia } from "@/components/agents/AgentFeatureShowcase";
 import FAQ from "@/components/sections/FAQ";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 import { EXPERIMENTS_PRODUCT, EXPERIMENTS_FAQS, EXPERIMENTS_PATH } from "@/data/experiments";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: EXPERIMENTS_PRODUCT.metaTitle,
   description: EXPERIMENTS_PRODUCT.metaDescription,
-  alternates: { canonical: EXPERIMENTS_PATH },
-};
+  path: EXPERIMENTS_PATH,
+});
 
 export default function ExperimentsPage() {
   return (

@@ -4,14 +4,15 @@ import CloudSky from "@/components/hero/CloudSky";
 import SortCompare from "@/components/onsite/SortCompare";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { ONSITE_PRODUCT, ONSITE_PATH, ONSITE_STEPS_TITLE } from "@/data/onsite";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: ONSITE_PRODUCT.metaTitle,
   description: ONSITE_PRODUCT.metaDescription,
-  alternates: { canonical: ONSITE_PATH },
-};
+  path: ONSITE_PATH,
+});
 
 export default function OnsiteDiscoveryPage() {
   return (
@@ -82,7 +83,7 @@ export default function OnsiteDiscoveryPage() {
       <style>{`
         .sky-panel.od-hero { padding: 150px 0 88px; }
         .od-title { font-size: clamp(36px, 5.4vw, 66px); line-height: 1.08; max-width: 860px; margin: 24px auto 0; }
-        .od-sub { font-size: 18.5px; line-height: 1.55; max-width: 640px; margin: 22px auto 0; color: var(--ink); opacity: .78; }
+        .od-sub { font-size: 18.5px; line-height: 1.55; max-width: 640px; margin: 22px auto 0; color: color-mix(in srgb, var(--ink) 78%, transparent); }
         .od-sec { padding-top: 96px; padding-bottom: 96px; }
         .od-h2 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.15; text-align: center; max-width: 720px; margin: 0 auto 52px; }
         .od-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }

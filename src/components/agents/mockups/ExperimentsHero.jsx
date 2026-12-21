@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MockStage } from "./kit";
 import { TopHead, Chip } from "./dash";
 
@@ -21,6 +21,19 @@ export default function ExperimentsHeroMock() {
   const [phase, setPhase] = useState(TYPING);
   const [chars, setChars] = useState(0);
   const [progress, setProgress] = useState(0); // 0..1 while the test runs
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // Reduced motion: show the finished test, with no looping.
@@ -32,6 +45,7 @@ export default function ExperimentsHeroMock() {
       });
       return () => cancelAnimationFrame(raf);
     }
+    if (!inView) return;
     let timer;
     let step = TYPING;
     let typed = 0;
@@ -65,14 +79,15 @@ export default function ExperimentsHeroMock() {
     };
     timer = setTimeout(next, 700);
     return () => clearTimeout(timer);
-  }, []);
+  }, [inView]);
 
   const changed = phase >= READY;
   const testing = phase >= RUNNING;
   const rate = (v) => `${(v * progress).toFixed(1)}%`;
 
   return (
-    <MockStage>
+    <div ref={rootRef}>
+      <MockStage>
       <div className="dash-card ex-live" role="img" aria-label={`Example: the prompt "${PROMPT}" creates Version B, which then wins an A/B test against the original page.`}>
         <TopHead
           title="New experiment"
@@ -120,6 +135,7 @@ export default function ExperimentsHeroMock() {
           </div>
         </div>
       </div>
-    </MockStage>
+      </MockStage>
+    </div>
   );
 }

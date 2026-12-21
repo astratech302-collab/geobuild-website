@@ -1,4 +1,3 @@
-import Reveal from "@/components/motion/Reveal";
 import BrowserWindow from "@/components/hero/BrowserWindow";
 import CloudSky from "@/components/hero/CloudSky";
 import FunnelMock from "@/components/hero/FunnelMock";
@@ -26,18 +25,18 @@ export default function HeroCro() {
         <div style={{ marginTop: 34 }}>
           <StoreUrlForm />
         </div>
-        <Reveal delay={200} className="sky-window">
+        <div className="sky-window">
           <BrowserWindow url="yourstore.com" title="A live visit, personalized as it happens">
             <FunnelMock />
           </BrowserWindow>
-        </Reveal>
+        </div>
       </div>
       <style>{`
         .sky-hero { position: relative; margin: -70px 0 0; padding-top: 156px; overflow: hidden; isolation: isolate; }
         .sky-hero .sky { z-index: -1; }
         .sky-hero-inner { text-align: center; }
         .sky-title { font-size: clamp(30px, 8.2vw, 76px); line-height: 1.06; }
-        .sky-sub { font-size: 18.5px; color: var(--ink); opacity: .78; max-width: 620px; margin: 22px auto 0; line-height: 1.55; }
+        .sky-sub { font-size: 18.5px; color: color-mix(in srgb, var(--ink) 78%, transparent); max-width: 620px; margin: 22px auto 0; line-height: 1.55; }
         .sky-window { margin-top: 72px; padding-bottom: 40px; }
         @media (max-width: 760px) {
           .sky-hero { padding-top: 112px; }

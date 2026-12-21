@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MockStage } from "./kit";
 import { TopHead, Chip } from "./dash";
 import { AdLandingMockStyles } from "./adlanding";
@@ -21,8 +22,7 @@ function SessionSortMock() {
           {top.map((p, i) => (
             <div className="dash-tr hp-sort" key={p.id}>
               <span className="dash-td-muted">{i + 1}</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={p.name} width="36" height="45" loading="lazy" />
+              <Image src={p.image} alt={p.name} width={36} height={45} sizes="36px" />
               <span className="dash-td-title">{p.name}</span>
               <Chip tone="orange">{TAG_LABELS[matchedTags(p, need)[0]]}</Chip>
             </div>

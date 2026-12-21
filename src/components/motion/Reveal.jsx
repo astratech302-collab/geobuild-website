@@ -1,12 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
 
 /**
- * Scroll-triggered fade-up reveal (GSAP ScrollTrigger).
- * Replaces the prototype's IntersectionObserver `Reveal`, same feel:
- * fade in + translateY(22px) -> 0 when ~12% in view.
+ * Scroll-triggered fade-up reveal using native IntersectionObserver + CSS
+ * transitions (fade in + translateY(22px) -> 0 when ~8% in view).
  *
  * Respects prefers-reduced-motion (content shown immediately, no animation).
  *
@@ -22,44 +20,41 @@ export default function Reveal({
 }) {
   const ref = useRef(null);
 
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
 
-      const prefersReduced =
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      if (prefersReduced) {
-        el.classList.add("is-visible");
-        gsap.set(el, { clearProps: "all" });
-        return;
-      }
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-visible");
+      return;
+    }
 
-      gsap.fromTo(
-        el,
-        { autoAlpha: 0, y: 22 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.7,
-          delay: delay / 1000,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 92%",
-            toggleActions: "play none none none",
-            once: true,
-          },
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.classList.add("is-visible");
+            observer.unobserve(el);
+            break;
+          }
         }
-      );
-    },
-    { scope: ref }
-  );
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const mergedStyle =
+    delay > 0 ? { transitionDelay: `${delay}ms`, ...style } : style;
 
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={style} {...rest}>
+    <Tag ref={ref} className={`reveal ${className}`} style={mergedStyle} {...rest}>
       {children}
     </Tag>
   );

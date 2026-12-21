@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand/BrandMark";
-import { GradientDefs } from "@/components/brand/EngineLogo";
 import { AGENTS, AGENT_ICONS } from "@/data/agents";
 import { PRODUCT_LINKS, agentHref, serviceHref } from "@/data/nav";
 import ProductIcon from "@/components/brand/ProductIcon";
@@ -222,7 +221,6 @@ export default function Header() {
 
   return (
     <>
-      <GradientDefs />
       <header
         className={`hdr${scrolled ? " is-float" : ""}`}
         onMouseLeave={scheduleClose}

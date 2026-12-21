@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { COMPARE, NEEDS, PRODUCTS, TAG_LABELS } from "@/data/onsite";
 import { sortForNeed, matchedTags } from "@/lib/collectionSort";
 import { track } from "@/lib/track";
@@ -12,8 +13,13 @@ function Product({ product, tag, innerRef }) {
   return (
     <li ref={innerRef} className="sc-item">
       <span className="sc-photo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={product.image} alt={`${product.name} backpack`} width="360" height="450" loading="lazy" />
+        <Image
+          src={product.image}
+          alt={`${product.name} backpack`}
+          width={180}
+          height={225}
+          sizes="(max-width: 560px) 45vw, 130px"
+        />
         {tag && <span className="sc-tag">{tag}</span>}
       </span>
       <span className="sc-name">{product.name}</span>
@@ -29,11 +35,24 @@ function Product({ product, tag, innerRef }) {
 export default function SortCompare({ location }) {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef(null);
   const items = useRef(new Map());
   const positions = useRef(new Map());
   const need = NEEDS[active];
   const sorted = sortForNeed(PRODUCTS, need).slice(0, SLOTS);
   const fixed = COMPARE.before.productIds.map((id) => PRODUCTS.find((p) => p.id === id));
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Note where every card sits right before the order changes.
   const snapshot = useCallback(() => {
@@ -43,13 +62,13 @@ export default function SortCompare({ location }) {
   }, []);
 
   useEffect(() => {
-    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!auto || !inView || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       snapshot();
       setActive((i) => (i + 1) % NEEDS.length);
     }, CYCLE_MS);
     return () => clearInterval(id);
-  }, [auto, snapshot]);
+  }, [auto, inView, snapshot]);
 
   // FLIP: cards that stay slide to their new slot, new ones fade in.
   useLayoutEffect(() => {
@@ -78,7 +97,7 @@ export default function SortCompare({ location }) {
   const { before, after, signalLabel } = COMPARE;
 
   return (
-    <div className="sc">
+    <div ref={rootRef} className="sc">
       <div className="sc-col sc-before">
         <span className="sc-when">{before.when}</span>
         <h3 className="sc-title">{before.title}</h3>

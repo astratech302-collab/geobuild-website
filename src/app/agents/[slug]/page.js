@@ -9,6 +9,7 @@ import AgentFeatureShowcase, {
 } from "@/components/agents/AgentFeatureShowcase";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { ASSET_BASE } from "@/config/site";
 
@@ -22,11 +23,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const agent = getAgent(slug);
   if (!agent) return {};
-  return {
+  return pageMetadata({
     title: `${agent.name} — Agent-Run AEO, GEO & SEO | Geobuild`,
     description: agent.desc || agent.short,
-    alternates: { canonical: `/agents/${slug}` },
-  };
+    path: `/agents/${slug}`,
+  });
 }
 
 export default async function AgentPage({ params }) {

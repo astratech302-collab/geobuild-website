@@ -1,13 +1,14 @@
 import LegalPage from "@/components/sections/LegalPage";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { PRIVACY } from "@/data/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: PRIVACY.title,
   description: PRIVACY.description,
-  alternates: { canonical: PRIVACY.path },
-};
+  path: PRIVACY.path,
+});
 
 export default function PRIVACYPage() {
   return (
