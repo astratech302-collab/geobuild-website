@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { API_URL } from "@/config/site";
-import CopyButton from "./CopyButton";
 
 // A report is written by Geobuild, stored as a file, and read through the API by its slug. Only people with the link
 // can find it, and search engines are told to skip it.
@@ -29,55 +28,41 @@ function Label({ children }) {
   return <p className="mb-1 text-xs font-bold uppercase tracking-wider text-ink-3">{children}</p>;
 }
 
-function Fact({ label, children }) {
-  return (
-    <div className="rounded-xl border border-line bg-surface px-4 py-2">
-      <p className="text-xs text-ink-3">{label}</p>
-      <p className="text-sm font-semibold [overflow-wrap:anywhere]">{children}</p>
-    </div>
-  );
-}
-
 function Experiment({ number, item }) {
   return (
     <article className="space-y-4 rounded-2xl border border-line bg-surface-soft p-4 md:p-6">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs uppercase tracking-wider text-ink-3">Experiment {number}</span>
         <span className="rounded-full bg-brand-tint px-3 py-0.5 text-xs font-bold text-brand-600">{item.page_label}</span>
-        <a href={item.page_url} target="_blank" rel="noopener noreferrer" className="text-xs text-brand-600 [overflow-wrap:anywhere]">
-          {item.page_path} ↗
-        </a>
       </div>
-      <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{item.title}</h3>
-      <div className="grid gap-5 md:grid-cols-2">
-        <div><Label>What we saw</Label><p className="text-ink-2 [overflow-wrap:anywhere]">{item.saw}</p></div>
-        <div><Label>What to change</Label><p className="text-ink-2 [overflow-wrap:anywhere]">{item.change}</p></div>
+      <h3 className="text-lg font-semibold leading-snug tracking-tight md:text-2xl">{item.title}</h3>
+      <div>
+        <Label>What to change</Label>
+        <p className="text-ink-2 [overflow-wrap:anywhere]">{item.change}</p>
       </div>
-      <div className="space-y-1 rounded-2xl border border-line bg-surface p-4">
+      <div>
         <Label>Why it can work</Label>
-        <p className="font-semibold">{item.proof.title}</p>
-        <p className="font-medium">{item.proof.figure}</p>
-        <p className="text-sm text-ink-3">{item.proof.how_sure}. Other websites saw this, so yours may differ.</p>
-        <div className="flex flex-wrap gap-4">
+        <p className="text-ink-2 [overflow-wrap:anywhere]">{item.proof.title}</p>
+      </div>
+      <div className="rounded-xl border border-line bg-surface p-4">
+        <Label>Conversion uplift</Label>
+        <p className="text-base font-semibold leading-snug md:text-lg [overflow-wrap:anywhere]">{item.proof.figure}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex min-h-[32px] items-center rounded-full bg-surface-muted px-3 text-xs font-semibold text-ink-2">
+            {item.proof.how_sure}
+          </span>
           {item.proof.sources.map((source) => (
-            <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="py-1 text-sm text-brand-600">
-              {source.label} ↗
+            <a
+              key={source.url}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-brand-200 bg-brand-tint px-4 text-sm font-semibold text-brand-600 transition hover:bg-brand-200"
+            >
+              {source.label} <span aria-hidden="true">↗</span>
             </a>
           ))}
         </div>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Fact label="Likely impact">{item.impact}</Fact>
-        <Fact label="Effort">{item.effort}</Fact>
-        <Fact label="Judge it by">{item.judged_by}</Fact>
-      </div>
-      <p className="text-sm text-ink-2">{item.order}</p>
-      <div className="border-t border-line pt-4">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-          <Label>What we would ask the page builder to make</Label>
-          <CopyButton text={item.prompt} />
-        </div>
-        <p className="rounded-xl border border-line bg-surface p-3 text-sm text-ink-2 [overflow-wrap:anywhere]">{item.prompt}</p>
       </div>
     </article>
   );
@@ -91,8 +76,8 @@ export default async function ReportPage({ params }) {
 
   return (
     <div className="bg-surface-muted">
-      <div className="mx-auto grid max-w-[1240px] items-start gap-6 px-5 py-10 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <aside className="space-y-6 rounded-[22px] bg-brand-tint p-6 lg:sticky lg:top-24">
+      <div className="mx-auto grid max-w-[1240px] items-start gap-6 px-3 py-6 sm:px-5 md:py-10 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <aside className="hidden space-y-6 rounded-[22px] bg-brand-tint p-6 lg:sticky lg:top-24 lg:block">
           <div className="flex items-center gap-4">
             <div
               role="img"
@@ -134,10 +119,13 @@ export default async function ReportPage({ params }) {
           )}
         </aside>
 
-        <main className="space-y-6 rounded-[22px] bg-surface p-4 md:p-8">
+        <main className="space-y-5 rounded-[22px] bg-surface p-4 md:space-y-6 md:p-8">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Your {count} experiments</h2>
-            <p className="mt-2 max-w-[62ch] text-ink-2">{report.intro}</p>
+            <p className="text-sm font-semibold text-ink-2 lg:hidden">
+              {count} experiments for {report.site_domain}
+            </p>
+            <h2 className="hidden text-3xl font-semibold tracking-tight lg:block">Your {count} experiments</h2>
+            <p className="mt-2 max-w-[62ch] text-sm text-ink-2 md:text-base">{report.intro}</p>
           </div>
           {report.note && <p className="rounded-xl bg-brand-tint px-4 py-3 text-sm">{report.note}</p>}
           {report.experiments.map((item, index) => (
