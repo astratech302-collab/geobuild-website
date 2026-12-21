@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
-import SortCompare from "@/components/onsite/SortCompare";
 import { ONSITE_PRODUCT, ONSITE_PATH } from "@/data/onsite";
 import { track } from "@/lib/track";
+
+const SortCompare = dynamic(() => import("@/components/onsite/SortCompare"));
 
 /** Homepage section for Onsite Discovery. */
 export default function OnsiteSection() {

@@ -1,12 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
-import ExperimentsHeroMock from "@/components/agents/mockups/ExperimentsHero";
 import { ExperimentMockStyles } from "@/components/agents/mockups/experiments";
 import { KitStyles } from "@/components/agents/mockups/kit";
 import { EXPERIMENTS_PRODUCT, EXPERIMENTS_SECTION, EXPERIMENTS_PATH } from "@/data/experiments";
 import { track } from "@/lib/track";
+
+const ExperimentsHeroMock = dynamic(() => import("@/components/agents/mockups/ExperimentsHero"));
 
 /** Homepage section for Experimentation, with the prompt -> A/B test animation. */
 export default function ExperimentSection() {

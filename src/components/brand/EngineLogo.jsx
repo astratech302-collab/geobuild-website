@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { colors } from "@/lib/theme";
-import { ENGINE_MARKS } from "@/data/engineMarks";
 
 // Engine metadata (label + brand color + tint) sourced from colors.json.
 export const ENGINE_META = colors.engines;
@@ -12,23 +12,6 @@ export function engineKey(name) {
   if (n.includes("perplex")) return "perplexity";
   if (n.includes("google")) return "google";
   return "chatgpt";
-}
-
-const GEMINI_GRAD = ENGINE_META.gemini.gradient;
-
-/** SVG <defs> for the Gemini gradient — render once near the top of the tree. */
-export function GradientDefs() {
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
-      <defs>
-        <linearGradient id="srGeminiGrad" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor={GEMINI_GRAD[0]} />
-          <stop offset="50%" stopColor={GEMINI_GRAD[1]} />
-          <stop offset="100%" stopColor={GEMINI_GRAD[2]} />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
 }
 
 /** Brand-colored AI engine logo. `color` overrides the brand color (e.g. white
@@ -65,12 +48,12 @@ export function EngineLogo({ name, size = 16, color }) {
   }
   if (k === "gemini" || k === "perplexity") {
     return (
-      // eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark
-      <img
-        src={ENGINE_MARKS[k]}
+      <Image
+        src={`/engines/${k}.png`}
         alt={`${ENGINE_META[k].label} logo`}
         width={size}
         height={size}
+        sizes={`${size}px`}
         style={{ display: "block", flexShrink: 0, objectFit: "contain" }}
       />
     );

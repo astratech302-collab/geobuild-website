@@ -2,14 +2,15 @@ import DetailPage from "@/components/sections/DetailPage";
 import AgentFeatureShowcase, { hasShowcase, AgentHeroMedia } from "@/components/agents/AgentFeatureShowcase";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 
 export function growthMetadata(product) {
-  return {
+  return pageMetadata({
     title: product.metaTitle,
     description: product.metaDescription,
-    alternates: { canonical: product.path },
-  };
+    path: product.path,
+  });
 }
 
 /** Shared page for the AI Visibility and Catalog Enrichment products (data/growth.js). */

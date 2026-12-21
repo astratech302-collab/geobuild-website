@@ -1,3 +1,4 @@
+import dynamic from "next/dynamic";
 import Reveal from "@/components/motion/Reveal";
 import BookDemoButton from "@/components/demo/BookDemoButton";
 import { KitStyles } from "./mockups/kit";
@@ -16,7 +17,8 @@ import AD_MOCKS, { AdLandingMockStyles, AdsHeroMock, BuildMock } from "./mockups
 import { SessionSortMock, ExperimentMock, HyperMockStyles } from "./mockups/personalize";
 import { CatalogHeroMock, CatalogMockStyles } from "./mockups/catalog";
 import EXPERIMENT_MOCKS, { ExperimentMockStyles } from "./mockups/experiments";
-import ExperimentsHeroMock from "./mockups/ExperimentsHero";
+
+const ExperimentsHeroMock = dynamic(() => import("./mockups/ExperimentsHero"));
 
 /** Hero-media registry: the overview product screen shown beside the hero copy. */
 const HERO = {

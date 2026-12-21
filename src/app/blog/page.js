@@ -1,15 +1,16 @@
 import Reveal from "@/components/motion/Reveal";
 import BlogGrid from "@/components/blog/BlogGrid";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { blogSchema, breadcrumbSchema } from "@/lib/schema";
 import { getAllPosts, getCategories } from "@/data/blog";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Blog — AI Visibility and AI Search Playbooks | Geobuild",
   description:
     "Playbooks and field notes on AI visibility and AI search — how brands become the answer ChatGPT, Claude, Gemini and Perplexity recommend.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 export const revalidate = 3600;
 

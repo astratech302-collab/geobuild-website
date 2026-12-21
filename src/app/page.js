@@ -1,20 +1,22 @@
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import HeroCro from "@/components/sections/HeroCro";
 import IntroStatement from "@/components/sections/IntroStatement";
 import CapabilityCards from "@/components/sections/CapabilityCards";
-import OnsiteSection from "@/components/sections/OnsiteSection";
-import ExperimentSection from "@/components/sections/ExperimentSection";
 import HumanLoop from "@/components/sections/HumanLoop";
 import SystemSection from "@/components/sections/SystemSection";
 import ManualVsAgents from "@/components/sections/ManualVsAgents";
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import AgentFeatureShowcase from "@/components/agents/AgentFeatureShowcase";
-import ChannelShowcase from "@/components/cro/ChannelShowcase";
 import JsonLd from "@/components/seo/JsonLd";
 import { webPageSchema, faqPageSchema } from "@/lib/schema";
 import { FAQS_JSON_URL, ORG_DESCRIPTION, AI_SEO_ENABLED } from "@/config/site";
 import { STOREFRONT_PRODUCT, CHANNELS } from "@/data/cro";
+
+const OnsiteSection = dynamic(() => import("@/components/sections/OnsiteSection"));
+const ChannelShowcase = dynamic(() => import("@/components/cro/ChannelShowcase"));
+const ExperimentSection = dynamic(() => import("@/components/sections/ExperimentSection"));
 
 export const revalidate = 3600;
 

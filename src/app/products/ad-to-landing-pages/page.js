@@ -2,14 +2,15 @@ import DetailPage from "@/components/sections/DetailPage";
 import AgentFeatureShowcase, { AgentHeroMedia } from "@/components/agents/AgentFeatureShowcase";
 import ChannelShowcase from "@/components/cro/ChannelShowcase";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { ADS_PRODUCT, ADS_PATH, CHANNELS } from "@/data/cro";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: ADS_PRODUCT.metaTitle,
   description: ADS_PRODUCT.metaDescription,
-  alternates: { canonical: ADS_PATH },
-};
+  path: ADS_PATH,
+});
 
 export default function AdToLandingPage() {
   return (

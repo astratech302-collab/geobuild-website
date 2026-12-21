@@ -4,6 +4,7 @@ import CaseStudyGrid from "@/components/sections/CaseStudyGrid";
 import { BackToCaseStudies, ProductsUsed } from "@/components/sections/CaseStudyLinks";
 import FinalCTA from "@/components/sections/FinalCTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import {
   CASE_STUDIES,
@@ -22,11 +23,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return {
+  return pageMetadata({
     title: study.metaTitle,
     description: study.metaDescription,
-    alternates: { canonical: caseStudyHref(slug) },
-  };
+    path: caseStudyHref(slug),
+  });
 }
 
 export default async function CaseStudyPage({ params }) {

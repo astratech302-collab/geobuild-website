@@ -1,13 +1,14 @@
 import LegalPage from "@/components/sections/LegalPage";
 import JsonLd from "@/components/seo/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { TERMS } from "@/data/legal";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: TERMS.title,
   description: TERMS.description,
-  alternates: { canonical: TERMS.path },
-};
+  path: TERMS.path,
+});
 
 export default function TERMSPage() {
   return (

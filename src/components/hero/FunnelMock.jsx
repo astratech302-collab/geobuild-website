@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { MockStage, KitStyles } from "@/components/agents/mockups/kit";
 import { NEEDS, PRODUCTS } from "@/data/onsite";
 import { sortForNeed } from "@/lib/collectionSort";
@@ -18,21 +19,35 @@ const TOP = sortForNeed(PRODUCTS, NEEDS[0]).slice(0, 3);
  */
 export default function FunnelMock() {
   const [step, setStep] = useState(0);
+  const [inView, setInView] = useState(true);
+  const rootRef = useRef(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const raf = requestAnimationFrame(() => setStep(3));
       return () => cancelAnimationFrame(raf);
     }
+    if (!inView) return;
     const id = setInterval(() => setStep((s) => (s + 1) % 4), 2600);
     return () => clearInterval(id);
-  }, []);
+  }, [inView]);
 
   // step 3 = hold with everything shown, then loop back to 0
   const state = (i) => `${step >= i ? " is-on" : ""}${Math.min(step, 2) === i ? " is-live" : ""}`;
 
   return (
-    <div className="fn-wrap" style={{ maxWidth: 1040, margin: "0 auto" }}>
+    <div ref={rootRef} className="fn-wrap" style={{ maxWidth: 1040, margin: "0 auto" }}>
       <MockStage>
         <div className="fn-funnel">
           <div className={`fn-step${state(0)}`}>
@@ -42,8 +57,13 @@ export default function FunnelMock() {
             </div>
             <span className="fn-audience">Audience: commuters from Instagram</span>
             <div className="fn-page">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={TOP[0].image} alt="" width="360" height="450" />
+              <Image
+                src={TOP[0].image}
+                alt=""
+                width={160}
+                height={200}
+                sizes="(max-width: 860px) 130px, 120px"
+              />
               <div className="fn-page-col">
                 <b>Your commute, carried well</b>
                 <span className="fn-line" style={{ width: "80%" }} />
@@ -64,8 +84,13 @@ export default function FunnelMock() {
             <div className="fn-products">
               {TOP.map((p, i) => (
                 <div key={p.id} className="fn-product" style={{ transitionDelay: `${i * 0.14}s` }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={`${p.name} backpack`} width="360" height="450" />
+                  <Image
+                    src={p.image}
+                    alt={`${p.name} backpack`}
+                    width={120}
+                    height={150}
+                    sizes="(max-width: 860px) 100px, 95px"
+                  />
                   <span>{p.name}</span>
                 </div>
               ))}

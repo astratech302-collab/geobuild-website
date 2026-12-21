@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
 import { CAPABILITIES } from "@/data/home";
@@ -17,8 +18,7 @@ function SortCard() {
         {top.map((p, i) => (
           <div className="cap-tile" key={p.id} style={{ "--d": `${0.35 + i * 0.15}s` }}>
             <span className="cap-thumb">{i + 1}</span>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.image} alt="" width="30" height="36" loading="lazy" />
+            <Image src={p.image} alt="" width={30} height={36} sizes="30px" />
             <span>{p.name}</span>
           </div>
         ))}
